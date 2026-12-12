@@ -1,5 +1,8 @@
 # LLM Cost Check
 
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-LLM%20Cost%20Check-green?style=flat-square&logo=github)](https://github.com/marketplace/actions/llm-cost-check)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+
 A GitHub Action that estimates LLM API cost changes on pull requests. When someone swaps a model, edits a prompt, or changes `max_tokens`, this action comments a cost breakdown so the team knows what it means for the bill.
 
 ## Why?
