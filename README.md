@@ -70,14 +70,15 @@ No API keys needed. The action reads the diff locally and uses a built-in pricin
 
 ## Supported Models
 
-Built-in pricing for 24 models across providers:
+Built-in pricing for 34 models across providers:
 
 - **Anthropic** — Claude Opus 4, Sonnet 4, Haiku 3.5, Claude 3 family
-- **OpenAI** — GPT-4o, GPT-4o mini, GPT-4 Turbo, GPT-4, o1, o3-mini
-- **Google** — Gemini 2.5 Pro, 2.0 Flash, 1.5 Pro, 1.5 Flash
+- **OpenAI** — GPT-4.1, GPT-4.1 mini, GPT-4.1 nano, GPT-4o, GPT-4o mini, GPT-4 Turbo, GPT-4, o1, o3, o3-mini, o4-mini
+- **Google** — Gemini 2.5 Pro, 2.5 Flash, 2.0 Flash, 1.5 Pro, 1.5 Flash
 - **Cohere** — Command R+, Command R
 - **Mistral** — Large, Small
-- **Meta** — Llama 3.1 70B, 8B
+- **Meta** — Llama 4 Maverick, Llama 4 Scout, Llama 3.1 70B, 8B
+- **DeepSeek** — R1, V3
 
 Pricing is in `scripts/pricing.json` — PRs to update it are welcome.
 

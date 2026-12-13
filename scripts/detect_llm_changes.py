@@ -204,8 +204,28 @@ def main() -> None:
     parser.add_argument("--calls-per-month", type=int, default=10000)
     args = parser.parse_args()
 
-    diff_text = Path(args.diff).read_text(encoding="utf-8", errors="replace")
-    pricing = json.loads(Path(args.pricing).read_text(encoding="utf-8"))
+    diff_path = Path(args.diff)
+    pricing_path = Path(args.pricing)
+
+    if not diff_path.exists():
+        print(f"Error: diff file not found: {diff_path}", file=sys.stderr)
+        sys.exit(2)
+
+    if not pricing_path.exists():
+        print(f"Error: pricing file not found: {pricing_path}", file=sys.stderr)
+        sys.exit(2)
+
+    diff_text = diff_path.read_text(encoding="utf-8", errors="replace")
+
+    try:
+        pricing = json.loads(pricing_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        print(f"Error: invalid pricing JSON: {exc}", file=sys.stderr)
+        sys.exit(2)
+
+    if "models" not in pricing:
+        print("Error: pricing JSON missing 'models' key", file=sys.stderr)
+        sys.exit(2)
 
     changes = parse_diff(diff_text)
     if not changes:
